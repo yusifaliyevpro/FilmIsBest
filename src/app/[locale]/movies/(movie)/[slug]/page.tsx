@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import { cacheLife, cacheTag } from "next/cache";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import MovieBar from "@/components/movie-bar";
 import MovieInfo from "@/components/movie-info";
 import Sequel from "@/components/sequel";
@@ -63,7 +64,7 @@ export default async function Page({ params }: PageProps<"/[locale]/movies/[slug
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="sm:relative sm:flex sm:w-auto sm:flex-col sm:items-center">
         <h1 className="text-shadow relative top-0 z-0 m-auto mx-5 mt-14 w-auto rounded-xl bg-linear-to-r from-blue-500 via-blue-600 to-blue-700 p-3 text-center text-3xl font-bold text-white shadow-small drop-shadow-2xl sm:mx-auto sm:w-209">
           {movie.filmName}
