@@ -1,0 +1,2 @@
+# Store text files with LF so Windows tools cannot mix in CRLF
+* text=auto eol=lf
