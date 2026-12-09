@@ -31,7 +31,7 @@ The idea for FilmIsBest came from a need to quickly share and watch movies with 
 ## Project Structure
 
 - `src/`: Main application code (pages, components, API routes)
-- `prisma/`: Database schema and generated client
+- `prisma/`: Prisma 8 contract and migrations (the emitted contract and client live in `src/prisma/`)
 - `public/`: Static assets (images, icons, animations)
 - `assets/`: Fonts and other resources
 - `messages/`: Localization files
