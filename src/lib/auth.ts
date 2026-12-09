@@ -1,14 +1,14 @@
 import { passkey } from "@better-auth/passkey";
-import { prismaAdapter } from "@better-auth/prisma-adapter";
+import { prismaAdapter } from "@prisma/orm-better-auth";
 import { betterAuth } from "better-auth";
 import { admin } from "better-auth/plugins";
+import { db } from "@/prisma/db";
 import { serverEnv } from "./env.server";
-import { prisma } from "./prisma";
 
 const authOrigin = serverEnv.BETTER_AUTH_URL.replace(/\/+$/, "");
 
 export const auth = betterAuth({
-  database: prismaAdapter(prisma, { provider: "postgresql" }),
+  database: prismaAdapter(db),
   plugins: [
     admin(),
     passkey({

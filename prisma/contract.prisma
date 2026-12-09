@@ -1,0 +1,109 @@
+// use prisma-8
+model User {
+  id            String             @id @onCreate(uuid(7))
+  name          String
+  email         String
+  emailVerified Boolean            @default(false)
+  image         String?
+  createdAt     temporal.CreatedAt
+  updatedAt     temporal.UpdatedAt
+  role          String?
+  banned        Boolean?           @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  accounts      Account[]
+  passkeys      Passkey[]
+  sessions      Session[]
+
+  @@unique([email], map: "user_email_key")
+  @@map("user")
+}
+
+model Account {
+  id                    String             @id @onCreate(uuid(7))
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             temporal.CreatedAt
+  updatedAt             temporal.UpdatedAt
+  user                  User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId], map: "account_userId_idx")
+  @@map("account")
+}
+
+model MovieSuggestions {
+  id        String             @id @onCreate(uuid(7))
+  isAdded   Boolean            @default(false)
+  fullName  String
+  email     String
+  movieName String
+  createdAt temporal.CreatedAt
+
+  @@map("movie_suggestions")
+}
+
+model Passkey {
+  id           String    @id @onCreate(uuid(7))
+  name         String?
+  publicKey    String
+  userId       String
+  credentialID String
+  counter      Int
+  deviceType   String
+  backedUp     Boolean
+  transports   String?
+  createdAt    DateTime?
+  aaguid       String?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId], map: "passkey_userId_idx")
+  @@index([credentialID], map: "passkey_credentialID_idx")
+  @@map("passkey")
+}
+
+model RateLimit {
+  id          String             @id @onCreate(uuid(7))
+  key         String
+  count       Int
+  lastRequest BigInt(as: number)
+
+  @@unique([key], map: "rate_limit_key_key")
+  @@map("rate_limit")
+}
+
+model Session {
+  id             String             @id @onCreate(uuid(7))
+  expiresAt      DateTime
+  token          String
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  impersonatedBy String?
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([token], map: "session_token_key")
+  @@index([userId], map: "session_userId_idx")
+  @@map("session")
+}
+
+model Verification {
+  id         String             @id @onCreate(uuid(7))
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  temporal.CreatedAt
+  updatedAt  temporal.UpdatedAt
+
+  @@index([identifier], map: "verification_identifier_idx")
+  @@map("verification")
+}

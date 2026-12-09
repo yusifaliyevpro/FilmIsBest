@@ -2,6 +2,7 @@ import { defineConfig } from "oxlint";
 
 export default defineConfig({
   plugins: ["typescript", "nextjs", "unicorn", "import", "react", "react-perf"],
+  ignorePatterns: ["prisma/migrations", "src/prisma/contract.d.ts"],
   categories: {
     suspicious: "warn",
   },

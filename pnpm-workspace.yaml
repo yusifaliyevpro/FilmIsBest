@@ -6,10 +6,9 @@ trustPolicy: "no-downgrade"
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - semver@6.3.1||5.7.2
+  - "@vercel/detect-agent@1.2.7"
 allowBuilds:
   "@heroui/shared-utils": true
   "@parcel/watcher": true
-  "@prisma/engines": true
   "@swc/core": true
-  esbuild: true
-  prisma: true
+  esbuild: false

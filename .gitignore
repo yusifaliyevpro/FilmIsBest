@@ -38,10 +38,10 @@ next-env.d.ts
 .vercel
 .env*.local
 
-/src/generated
 .env
 .agents
-/src/generated/prisma
+/prisma/migrations/**/*.js
+/prisma/migrations/**/*.js.map
 # heroui-agents-md
 .heroui-docs
 .claude

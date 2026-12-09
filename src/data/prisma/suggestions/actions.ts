@@ -2,8 +2,8 @@
 
 import { err, ok } from "@/lib/action-helpers";
 import { requireAdmin } from "@/lib/admin-auth";
-import { prisma } from "@/lib/prisma";
 import { type MovieSuggestionFormData, movieSuggestionSchema } from "@/lib/validation";
+import { db } from "@/prisma/db";
 
 export type ActionState = {
   success: boolean;
@@ -27,7 +27,7 @@ export async function submitMovieSuggestion(_: ActionState, formData: FormData):
   }
 
   try {
-    await prisma.movieSuggestions.create({ data: result.data });
+    await db.orm.public.MovieSuggestions.create(result.data);
 
     return { success: true, data: {} };
   } catch {
@@ -39,7 +39,8 @@ export async function removeMovieSuggestion(id: string) {
   await requireAdmin();
 
   try {
-    await prisma.movieSuggestions.delete({ where: { id }, select: { id: true } });
+    const deleted = await db.orm.public.MovieSuggestions.where({ id }).delete();
+    if (!deleted) return err("Movie suggestion not found!");
     return ok();
   } catch {
     return err("Failed to delete movie suggestion!");
@@ -50,7 +51,8 @@ export async function updateMovieSuggestion(id: string, isAdded: boolean) {
   await requireAdmin();
 
   try {
-    await prisma.movieSuggestions.update({ where: { id }, data: { isAdded } });
+    const updated = await db.orm.public.MovieSuggestions.where({ id }).update({ isAdded });
+    if (!updated) return err("Movie suggestion not found!");
     return ok();
   } catch {
     return err("Failed to update movie suggestion!");
