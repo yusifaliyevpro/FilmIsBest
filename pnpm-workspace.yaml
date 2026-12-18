@@ -8,8 +8,7 @@ trustPolicyExclude:
   - semver@6.3.1||5.7.2
   - "@vercel/detect-agent@1.2.7"
   - "@pierre/theme"
-  - "@vercel/frameworks"
-  - "@vercel/error-utils"
+  - "@vercel/**"
 allowBuilds:
   "@heroui/shared-utils": true
   "@parcel/watcher": true
