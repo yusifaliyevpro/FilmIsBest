@@ -14,3 +14,10 @@ allowBuilds:
   "@parcel/watcher": true
   "@swc/core": true
   esbuild: false
+permissions:
+  "@prisma/orm-postgres":
+    skills: true
+  ai:
+    skills: true
+  prisma:
+    skills: true
