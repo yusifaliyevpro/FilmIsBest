@@ -39,7 +39,7 @@ export async function removeMovieSuggestion(id: string) {
   await requireAdmin();
 
   try {
-    const deleted = await db.orm.public.MovieSuggestions.where({ id }).delete();
+    const deleted = await db.orm.public.MovieSuggestions.where({ id }).deleteFirst();
     if (!deleted) return err("Movie suggestion not found!");
     return ok();
   } catch {
@@ -51,7 +51,7 @@ export async function updateMovieSuggestion(id: string, isAdded: boolean) {
   await requireAdmin();
 
   try {
-    const updated = await db.orm.public.MovieSuggestions.where({ id }).update({ isAdded });
+    const updated = await db.orm.public.MovieSuggestions.where({ id }).updateFirst({ isAdded });
     if (!updated) return err("Movie suggestion not found!");
     return ok();
   } catch {
