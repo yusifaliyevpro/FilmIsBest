@@ -61,7 +61,10 @@ export function GenerateDescriptionComponent(props: InputProps) {
           type="button"
           data-selector="description-generate-button"
           onClick={async () => {
-            if (!filmName) return alert("Əvvəlcə film adı daxil edin.");
+            if (!filmName) {
+              alert("Əvvəlcə film adı daxil edin.");
+              return;
+            }
             await complete(filmName);
           }}
           disabled={isLoading}

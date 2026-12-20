@@ -19,7 +19,7 @@ export function DeleteButton({ id }: { id: string }) {
 
       if (result.ok) {
         toast.success("Successfully Deleted!");
-        return router.refresh();
+        router.refresh();
       } else {
         toast.error("Failed to delete movie suggestion", { description: result.error });
       }

@@ -111,7 +111,7 @@ export default function Share({ movie, locale }: { movie: MovieQueryResult; loca
       shareData.files = filesArray;
       toast.dismiss();
       toast(t("Share.imageBeingPrepared"));
-      return navigator
+      await navigator
         .share(shareData)
         .then(() => {
           toast.dismiss();
