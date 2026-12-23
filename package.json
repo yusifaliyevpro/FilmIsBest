@@ -23,7 +23,7 @@
     "bootstrap": "pnpm install && pnpm install:skills && pnpm install:heroui_docs"
   },
   "dependencies": {
-    "@ai-sdk/react": "4.0.211",
+    "@ai-sdk/react": "4.0.213",
     "@better-auth/passkey": "1.7.31",
     "@heroui/button": "2.2.32",
     "@heroui/modal": "2.2.29",
@@ -43,7 +43,7 @@
     "@sanity/ui": "4.4.16",
     "@sanity/vision": "7.1.0",
     "@vercel/speed-insights": "2.1.1",
-    "ai": "7.1.15",
+    "ai": "7.1.17",
     "better-auth": "1.7.31",
     "cn": "0.5.2",
     "fuse.js": "7.5.0",
@@ -71,8 +71,8 @@
     "babel-plugin-react-compiler": "1.0.0",
     "dotenv": "18.0.10",
     "greenly": "1.6.0",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "prisma": "8.0.0-rc.45",
     "react-doctor": "0.9.23",
