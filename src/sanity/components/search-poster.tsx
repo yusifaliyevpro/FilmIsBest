@@ -28,6 +28,12 @@ export function SearchPoster(props: ObjectFieldProps<ImageValue>) {
     .trim()
     .replace(/\s+/g, "+")}+poster+imdb&udm=2`;
 
+  const selectPoster = (assetId: string) => {
+    inputProps.onChange([setIfMissing({ _type: "image" }), set({ _type: "reference", _ref: assetId }, ["asset"])]);
+    setShowSuccess(true);
+    setTimeout(() => setShowSuccess(false), SUCCESS_FEEDBACK_MS);
+  };
+
   const handleFetch = () => {
     if (!imdbID) {
       toast.push({ status: "error", title: "IMDb ID field is Empty!" });
@@ -40,6 +46,7 @@ export function SearchPoster(props: ObjectFieldProps<ImageValue>) {
       return;
     }
 
+    const hasPoster = Boolean(inputProps.value?.asset);
     setIsLoading(true);
     startTransition(async () => {
       try {
@@ -48,12 +55,7 @@ export function SearchPoster(props: ObjectFieldProps<ImageValue>) {
 
         switch (result.status) {
           case "ok":
-            inputProps.onChange([
-              setIfMissing({ _type: "image" }),
-              set({ _type: "reference", _ref: result.data.assetIds[0] }, ["asset"]),
-            ]);
-            setShowSuccess(true);
-            setTimeout(() => setShowSuccess(false), SUCCESS_FEEDBACK_MS);
+            selectPoster(result.data.assetIds[0]);
             break;
           case "unauthorized":
             toast.push({ status: "error", title: "Unauthorized" });
@@ -66,6 +68,11 @@ export function SearchPoster(props: ObjectFieldProps<ImageValue>) {
             });
             break;
           case "no-more":
+            // A re-created movie has an empty field but its posters are still in the library.
+            if (!hasPoster) {
+              selectPoster(result.assetId);
+              break;
+            }
             toast.push({
               status: "info",
               title: "No more posters left",

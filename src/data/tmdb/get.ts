@@ -15,7 +15,7 @@ export type TmdbResult<T> =
   | { status: "ok"; data: T }
   | { status: "unauthorized" }
   | { status: "not-found" }
-  | { status: "no-more" }
+  | { status: "no-more"; assetId: string }
   | { status: "error"; message: string };
 
 /** A resolved TMDB title. `mediaType` decides which endpoints apply below. */
@@ -120,7 +120,8 @@ export async function getMovieTrailerId(imdbID: string, token: string): Promise<
  * TMDB usually has several poster variants per film, so we upload up to
  * MAX_POSTERS of them to the asset library — they become selectable via the
  * field's built-in "Select" browser. The first asset id is returned so the
- * caller can patch it into the field straight away (so it's never empty).
+ * caller can patch it into the field straight away (so it's never empty). Once
+ * every poster is uploaded, "no-more" carries the top-ranked one for reuse.
  */
 export async function uploadMoviePosters(
   imdbID: string,
@@ -158,14 +159,14 @@ export async function uploadMoviePosters(
   // Find which of these TMDB posters we've already uploaded (tagged via the
   // asset's `source`), so repeated clicks fetch the *next* batch instead of the
   // same ones.
-  const alreadyUploaded = await writeClient.fetch<string[]>(
-    `*[_type == "sanity.imageAsset" && source.name == "tmdb" && source.id in $ids].source.id`,
+  const alreadyUploaded = await writeClient.fetch<{ _id: string; path: string }[]>(
+    `*[_type == "sanity.imageAsset" && source.name == "tmdb" && source.id in $ids]{ _id, "path": source.id }`,
     { ids: posterPaths },
   );
-  const uploadedSet = new Set(alreadyUploaded);
+  const uploadedIds = new Map(alreadyUploaded.map((asset) => [asset.path, asset._id]));
 
-  const remaining = posterPaths.filter((path) => !uploadedSet.has(path));
-  if (remaining.length === 0) return { status: "no-more" };
+  const remaining = posterPaths.filter((path) => !uploadedIds.has(path));
+  if (remaining.length === 0) return { status: "no-more", assetId: uploadedIds.get(posterPaths[0])! };
 
   // Take the next batch, keeping TMDB's order (index 0 is the top-ranked of the
   // remaining posters).
