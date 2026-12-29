@@ -15,7 +15,6 @@ export type DraftMovie = {
   releaseDate: number | null;
   movieTime: number | null;
   imdbpuan: number | null;
-  description: string | null;
   FraqmanLink: string | null;
 };
 
@@ -29,7 +28,6 @@ const DRAFT_MOVIE_PROJECTION = `{
   releaseDate,
   movieTime,
   imdbpuan,
-  description,
   FraqmanLink
 }`;
 

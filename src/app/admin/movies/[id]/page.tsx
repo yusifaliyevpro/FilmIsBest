@@ -57,7 +57,6 @@ async function UnpublishedMovieContent({ params }: Pick<PageProps<"/admin/movies
           FraqmanLink: movie.FraqmanLink ?? "",
         }}
       />
-      {movie.description && <p className="px-3 text-default-600">{movie.description}</p>}
     </div>
   );
 }
