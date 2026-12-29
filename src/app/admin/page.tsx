@@ -6,6 +6,7 @@ import { PasskeyManager } from "@/components/passkey-manager";
 import { PasskeyToggleButton } from "@/components/passkey-toggle-button";
 import { RefreshButton } from "@/components/refresh-button";
 import { SignOutButton } from "@/components/sign-out-button";
+import { UnpublishedMovies } from "@/components/unpublished-movies";
 import { UpdateButton } from "@/components/update-button";
 import { getAllMovieSuggestions } from "@/data/prisma/suggestions/get";
 import { getAdminSession } from "@/lib/admin-auth";
@@ -45,7 +46,7 @@ export async function AdminPageContent() {
       <header className="sticky top-0 z-10 -mx-4 mb-8 bg-[#111113]/80 px-4 py-5 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Movie Suggestions</h1>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Admin Console</h1>
             <p className="text-sm text-default-500">
               Signed in as <span className="font-medium text-default-300">{session.user.email}</span>
             </p>
@@ -58,6 +59,14 @@ export async function AdminPageContent() {
         </div>
       </header>
 
+      <section className="mb-10">
+        <h2 className="mb-4 text-lg font-semibold">Unpublished movies</h2>
+        <Suspense fallback={<p className="text-sm text-default-500">Loading unpublished movies…</p>}>
+          <UnpublishedMovies />
+        </Suspense>
+      </section>
+
+      <h2 className="mb-4 text-lg font-semibold">Movie suggestions</h2>
       {suggestions.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900 py-20 text-center">
           <p className="text-lg font-semibold text-default-300">No suggestions yet</p>

@@ -72,7 +72,9 @@ const PLAYERS = [
   { name: "Umbra", movie: "https://cinemaos.tech/player/{id}", tv: "https://cinemaos.tech/player/{id}/1/1" },
 ] as const;
 
-export default function MovieBar({ movie, children }: { movie: MovieQueryResult; children?: ReactNode }) {
+type PlayableMovie = Pick<NonNullable<MovieQueryResult>, "filmName" | "series" | "tmdbId" | "FraqmanLink">;
+
+export default function MovieBar({ movie, children }: { movie: PlayableMovie | null; children?: ReactNode }) {
   const [activeName, setActiveName] = useState<string>(PLAYERS[0].name);
   const [isPlaying, setIsPlaying] = useState(false);
   const [iframeLoading, setIframeLoading] = useState(true);

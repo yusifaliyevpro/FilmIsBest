@@ -14,6 +14,8 @@ const serverEnvSchema = z.object({
   MCP_AUTH_TOKEN: z.string().check(z.trim(), z.minLength(3)),
   TMDB_API_KEY: z.string().check(z.trim(), z.minLength(3)),
   SANITY_REVALIDATE_SECRET: z.string().check(z.trim(), z.minLength(3)),
+  // Optional so a missing token only disables the unpublished movies in /admin.
+  SANITY_API_READ_TOKEN: z.optional(z.string().check(z.trim(), z.minLength(3))),
 });
 
 type ServerEnv = z.infer<typeof serverEnvSchema>;
