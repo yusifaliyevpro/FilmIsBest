@@ -23,7 +23,7 @@
     "bootstrap": "pnpm install && pnpm install:skills && pnpm install:heroui_docs"
   },
   "dependencies": {
-    "@ai-sdk/react": "4.0.217",
+    "@ai-sdk/react": "4.0.219",
     "@better-auth/passkey": "1.7.32",
     "@heroui/button": "2.2.32",
     "@heroui/modal": "2.2.29",
@@ -31,7 +31,7 @@
     "@heroui/select": "2.4.33",
     "@heroui/system": "2.4.28",
     "@heroui/theme": "2.4.26",
-    "@lottiefiles/dotlottie-react": "0.22.5",
+    "@lottiefiles/dotlottie-react": "0.22.6",
     "@modelcontextprotocol/server": "2.6.0",
     "@next/third-parties": "16.5.3",
     "@openrouter/ai-sdk-provider": "3.1.0",
@@ -43,7 +43,7 @@
     "@sanity/ui": "4.4.17",
     "@sanity/vision": "7.1.0",
     "@vercel/speed-insights": "2.1.1",
-    "ai": "7.1.21",
+    "ai": "7.1.23",
     "better-auth": "1.7.32",
     "cn": "0.5.2",
     "fuse.js": "7.5.0",
